@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CS Operations | Executive Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --black:#0d0d0d;
+  --dark:#1a1a1a;
+  --dark2:#222222;
+  --dark3:#2e2e2e;
+  --yellow:#FFD600;
+  --yellow2:#e6c200;
+  --grey-light:#f5f5f5;
+  --grey-mid:#e4e4e4;
+  --grey-text:#666;
+  --white:#ffffff;
+}
+section[id]{scroll-margin-top:60px;}
+html{scroll-behavior:smooth;}
+body{font-family:Arial,sans-serif;background:var(--grey-light);color:var(--dark);}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:9999;
+  background:var(--black);border-bottom:2px solid var(--yellow);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:54px;
+}
+.topbar-logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:#fff;}
+.topbar-logo span{color:var(--yellow);}
+.topbar-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;}
+.topbar-nav{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.topbar-nav::-webkit-scrollbar{display:none;}
+.topbar-nav a{
+  text-decoration:none;color:#999;font-size:12px;font-weight:600;font-family:Arial,sans-serif;
+  padding:0 15px;height:54px;display:flex;align-items:center;
+  border-bottom:2px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:color .2s,border-color .2s;
+}
+.topbar-nav a:hover{color:#fff;border-bottom-color:var(--yellow);}
+.topbar-date{font-size:11px;color:#555;white-space:nowrap;}
+
+/* ── HERO ── */
+.hero{
+  background:var(--dark);padding:56px 40px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,214,0,.012) 80px,rgba(255,214,0,.012) 81px),
+             repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,214,0,.012) 80px,rgba(255,214,0,.012) 81px);
+  pointer-events:none;
+}
+.hero-inner{max-width:1160px;margin:0 auto;position:relative;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.25);
+  border-radius:4px;padding:5px 14px;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--yellow);
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:54px;font-weight:700;color:#fff;
+  line-height:1.05;letter-spacing:-1.5px;margin-bottom:10px;
+}
+.hero h1 em{color:var(--yellow);font-style:normal;}
+.hero-sub{font-size:15px;color:#777;margin-bottom:44px;}
+.hero-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.hero-pillar{
+  background:var(--dark3);border:1px solid #333;border-top:3px solid var(--yellow);
+  border-radius:8px;padding:20px 16px;transition:background .2s,border-color .2s;
+}
+.hero-pillar:hover{background:#363636;border-color:#555;}
+.hero-pillar-num{font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:1px;margin-bottom:8px;}
+.hero-pillar-icon{font-size:24px;color:var(--yellow);margin-bottom:10px;display:block;}
+.hero-pillar-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.4;}
+.hero-pillar-desc{font-size:11px;color:#888;line-height:1.5;}
+
+/* ── SECTION ── */
+.section{padding:52px 40px;}
+.section-inner{max-width:1160px;margin:0 auto;}
+.section-white{background:#fff;}
+.section-grey{background:var(--grey-light);}
+.section-dark{background:var(--dark2);}
+
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.sec-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--yellow);color:var(--black);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.sec-title{font-size:26px;font-weight:700;}
+.sec-title-light{color:#fff;}
+.sec-sub{font-size:14px;color:#999;margin:4px 0 24px 48px;}
+.sec-sub-light{color:#888;}
+.sec-bar{width:40px;height:3px;background:var(--yellow);margin:0 0 26px 48px;}
+
+/* ── PEOPLE FLOW (What We Do) ── */
+.flow-wrap{
+  background:var(--dark);border-radius:12px;
+  padding:24px 28px;margin-bottom:28px;
+  overflow:hidden;
+}
+.flow-row{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.flow-row::-webkit-scrollbar{display:none;}
+.flow-tag{
+  display:flex;align-items:center;gap:10px;
+  background:#2e2e2e;border:1px solid #3a3a3a;
+  padding:16px 22px;
+  font-size:17px;font-weight:700;color:#fff;
+  transition:background .2s;
+}
+.flow-tag:hover{background:#383838;}
+.flow-tag i{color:var(--yellow);font-size:18px;}
+.flow-arrow{
+  font-size:18px;color:var(--yellow);
+  padding:0 12px;display:flex;align-items:center;
+}
+.flow-outcome{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--yellow);color:var(--black);
+  padding:14px 22px;border-radius:0;
+  font-size:16px;font-weight:700;
+}
+.flow-outcome i{font-size:16px;}
+
+/* ── VALUE CARDS ── */
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.value-card{
+  background:#fff;border:1px solid var(--grey-mid);border-radius:10px;
+  padding:22px 18px;border-left:4px solid var(--dark);
+  transition:border-left-color .2s,box-shadow .2s;
+}
+.value-card:hover{border-left-color:var(--yellow);box-shadow:0 4px 16px rgba(0,0,0,.07);}
+.v-action{
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--dark);color:var(--yellow);border-radius:3px;
+  padding:3px 9px;display:inline-block;margin-bottom:10px;
+}
+.v-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.v-desc{font-size:12px;color:var(--grey-text);line-height:1.65;}
+
+/* ── PLATFORM PPT BLOCK ── */
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.ppt-block{border:1px solid var(--grey-mid);border-radius:10px;overflow:hidden;}
+.ppt-block-header{
+  background:var(--dark);padding:16px 20px;
+  display:flex;align-items:center;gap:14px;
+}
+.ppt-block-num{
+  background:var(--yellow);color:var(--black);font-size:14px;font-weight:700;
+  width:36px;height:36px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ppt-block-title{font-size:15px;font-weight:700;color:#fff;line-height:1.3;}
+.ppt-block-title small{font-size:11px;font-weight:400;color:#aaa;display:block;margin-top:1px;}
+
+.ppt-row{display:flex;align-items:stretch;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ppt-row:last-child{border-bottom:none;}
+.ppt-row:hover{background:#fafafa;}
+.ppt-row-content{flex:1;padding:14px 18px;}
+.ppt-row-main{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:5px;line-height:1.4;}
+.ppt-row-outcome{
+  font-size:11px;color:#555;
+  padding-left:10px;border-left:2px solid var(--yellow);
+  line-height:1.45;
+}
+/* ALL badges same size */
+.ppt-row-badge{
+  background:var(--yellow);color:var(--black);
+  font-size:11px;font-weight:700;line-height:1.3;
+  width:90px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8px 6px;
+}
+
+/* ── TRAINING TABLE ── */
+.train-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.train-head i{font-size:20px;color:var(--yellow);}
+.train-head h3{font-size:15px;font-weight:700;margin-bottom:2px;}
+.train-head p{font-size:11px;color:#888;}
+.table-wrap{border-radius:10px;border:1px solid var(--grey-mid);overflow:hidden;}
+table.ctable{width:100%;border-collapse:collapse;font-size:13px;}
+.ctable th{
+  background:var(--dark);color:#bbb;font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;padding:11px 14px;text-align:left;font-weight:700;
+}
+.ctable td{padding:13px 14px;border-bottom:1px solid #f0f0f0;vertical-align:middle;}
+.ctable tbody tr:last-child td{border-bottom:none;}
+.ctable tbody tr:hover td{background:#fafafa;}
+.prog-wrap{background:#e8e8e8;border-radius:20px;height:7px;width:90px;overflow:hidden;margin-top:5px;}
+.prog-fill{height:100%;border-radius:20px;background:var(--yellow);}
+.prog-fill.green{background:#22c55e;}
+.enroll{font-weight:700;}
+.pct{font-weight:700;}
+.btn-course{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--dark);color:var(--yellow);
+  border-radius:6px;padding:7px 12px;
+  font-size:11px;font-weight:700;font-family:Arial,sans-serif;
+  cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background .15s,transform .15s;
+}
+.btn-course:hover{background:#000;transform:translateY(-1px);}
+.soon-lbl{font-size:11px;color:#bbb;font-style:italic;}
+
+/* ── DASHBOARD CARDS ── */
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.dash-card{
+  background:#fff;border:1px solid var(--grey-mid);border-radius:10px;overflow:hidden;
+  transition:box-shadow .2s,transform .2s;
+}
+.dash-card:hover{box-shadow:0 6px 28px rgba(0,0,0,.1);transform:translateY(-2px);}
+.dash-top{padding:18px 18px 12px;display:flex;gap:12px;align-items:flex-start;}
+.dash-ico{
+  width:42px;height:42px;border-radius:8px;
+  background:var(--dark);color:var(--yellow);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.dash-tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--yellow);background:var(--dark);border-radius:3px;
+  padding:2px 7px;display:inline-block;margin-bottom:5px;}
+.dash-title{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.dash-desc{font-size:11px;color:#777;line-height:1.5;}
+.dash-outcome{
+  font-size:11px;color:#555;border-top:1px solid #f0f0f0;
+  padding:9px 18px;display:flex;align-items:flex-start;gap:6px;
+}
+.dash-outcome i{color:var(--yellow);flex-shrink:0;margin-top:1px;}
+.dash-foot{
+  padding:10px 18px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dash-stat{font-size:13px;font-weight:700;}
+.dash-stat small{display:block;font-size:10px;font-weight:400;color:#888;}
+.btn-dash{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--yellow);color:var(--black);
+  border-radius:6px;padding:8px 16px;
+  font-size:11px;font-weight:700;font-family:Arial,sans-serif;
+  cursor:pointer;text-decoration:none;
+  transition:background .15s,transform .15s;
+}
+.btn-dash:hover{background:var(--yellow2);transform:translateY(-1px);}
+.dash-diaries{
+  background:var(--dark);border-radius:10px;padding:20px 24px;margin-top:14px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.diaries-left{display:flex;align-items:center;gap:14px;}
+.diaries-ico{font-size:28px;color:var(--yellow);}
+.diaries-text h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px;}
+.diaries-text p{font-size:12px;color:#aaa;}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:7px;
+  background:transparent;color:var(--yellow);border:1.5px solid var(--yellow);
+  border-radius:6px;padding:9px 20px;font-size:12px;font-weight:700;
+  font-family:Arial,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background .15s;
+}
+.btn-outline:hover{background:rgba(255,214,0,.1);}
+
+/* ── AI CARDS (dark bg — fixed visibility) ── */
+.ai-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.ai-card{
+  background:#2c2c2c;border:1px solid #3a3a3a;border-radius:10px;
+  padding:20px 18px;border-top:3px solid #444;
+  transition:border-top-color .2s,background .2s;
+}
+.ai-card:hover{border-top-color:var(--yellow);background:#303030;}
+.ai-phase{
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--yellow);color:var(--black);border-radius:3px;
+  padding:3px 9px;display:inline-block;margin-bottom:12px;
+}
+.ai-bignum{font-size:40px;font-weight:700;color:var(--yellow);line-height:1;}
+.ai-unit{font-size:11px;color:#bbb;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;}
+.ai-title{font-size:14px;font-weight:700;color:#ffffff;margin:10px 0 6px;}
+.ai-desc{font-size:12px;color:#bbb;line-height:1.65;}
+.ai-outcome{
+  font-size:11px;color:#ccc;background:#232323;
+  border-radius:5px;padding:8px 10px;margin-top:10px;
+  border-left:2px solid var(--yellow);line-height:1.5;
+}
+.ai-card.highlight{border-top-color:var(--yellow);}
+.ai-card.soon{background:#1e1e00;border-top-color:var(--yellow);}
+.ai-card.soon .ai-phase{background:#2a2a00;color:var(--yellow);border:1px solid var(--yellow);}
+
+/* ── PS OPS ── */
+.ps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.ps-card{background:#fff;border:1px solid var(--grey-mid);border-radius:10px;padding:22px 18px;}
+.ps-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--dark);color:var(--yellow);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;margin-bottom:12px;flex-shrink:0;
+}
+.ps-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px;}
+.ps-metrics{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.ps-m-val{
+  display:block;font-size:20px;font-weight:700;
+  color:var(--yellow);background:var(--dark);
+  border-radius:6px;padding:4px 10px;line-height:1.2;
+  white-space:nowrap;
+}
+.ps-m-lbl{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;text-align:center;}
+.ps-desc{font-size:12px;color:var(--grey-text);line-height:1.6;}
+.ps-win{background:var(--dark);border-radius:8px;padding:13px 15px;margin-top:10px;}
+.ps-win-t{font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:5px;display:flex;align-items:center;gap:6px;}
+.ps-win-li{font-size:11px;color:#bbb;padding-left:10px;border-left:1px solid #444;margin-bottom:3px;line-height:1.5;}
+.ps-badge{
+  background:var(--yellow);color:var(--black);
+  border-radius:4px;padding:7px 12px;margin-top:10px;
+  font-size:11px;font-weight:700;text-align:center;
+}
+
+/* ══════════════════════════════════
+   2026 PRIORITIES — Premium Design
+══════════════════════════════════ */
+.priorities-section{background:#fff;}
+
+.priority-intro{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;flex-wrap:wrap;gap:16px;
+}
+.priority-intro-text p{font-size:14px;color:var(--grey-text);margin-top:4px;}
+
+/* Big numbered card layout */
+.priorities-list{display:flex;flex-direction:column;gap:0;}
+.p-card{
+  background:#fff;border:1px solid var(--grey-mid);border-radius:0;
+  display:flex;align-items:stretch;
+  transition:box-shadow .2s;
+  overflow:hidden;
+}
+.p-card:first-child{border-radius:12px 12px 0 0;}
+.p-card:last-child{border-radius:0 0 12px 12px;}
+.p-card+.p-card{border-top:none;}
+.p-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);z-index:1;position:relative;}
+
+.p-num{
+  width:80px;flex-shrink:0;
+  background:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-weight:700;color:var(--yellow);
+  letter-spacing:-1px;
+}
+.p-body{
+  flex:1;padding:20px 24px;
+  display:flex;align-items:flex-start;gap:20px;
+  border-left:3px solid transparent;
+  transition:border-left-color .2s;
+}
+.p-card:hover .p-body{border-left-color:var(--yellow);}
+
+.p-icon-wrap{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--grey-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;color:var(--dark);
+  margin-top:2px;
+  transition:background .2s,color .2s;
+}
+.p-card:hover .p-icon-wrap{background:var(--yellow);color:var(--black);}
+
+.p-content{flex:1;}
+.p-cat{
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--yellow);background:var(--dark);
+  border-radius:3px;padding:3px 9px;
+  display:inline-block;margin-bottom:6px;
+}
+.p-title{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:6px;line-height:1.3;}
+.p-desc{font-size:13px;color:var(--grey-text);line-height:1.65;}
+.p-bullets{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:4px;}
+.p-bullets li{
+  font-size:13px;color:var(--grey-text);
+  padding-left:14px;position:relative;line-height:1.5;
+}
+.p-bullets li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--yellow);font-size:11px;top:2px;
+}
+.p-right{
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  padding:0 0 0 16px;flex-shrink:0;min-width:120px;
+}
+.p-tag-big{
+  background:var(--dark);color:var(--yellow);border:none;
+  border-radius:8px;padding:10px 16px;
+  font-size:11px;font-weight:700;
+  text-align:center;white-space:nowrap;line-height:1.5;
+}
+
+/* ══ PS OPS NEW ══ */
+.ps-new-section{background:#fff;}
+.ps-big-title{font-size:38px;font-weight:800;color:#111;letter-spacing:-.5px;margin-bottom:6px;}
+.ps-small-sub{font-size:15px;color:#888;margin-bottom:28px;}
+.ps-new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.ps-new-card{background:#f4f4f4;border-radius:14px;padding:22px 20px;}
+.ps-new-hdr{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.ps-new-ico{font-size:15px;color:#666;}
+.ps-new-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#777;}
+.ps-new-stats{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap;}
+.ps-new-bignum{font-size:30px;font-weight:700;color:#111;line-height:1;}
+.ps-new-stat-lbl{font-size:11px;color:#888;margin-top:2px;}
+.ps-coe-pill{background:var(--yellow);color:#111;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.ps-new-desc{font-size:12px;color:#666;line-height:1.6;}
+.ps-key-win{background:#1f1f1f;border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:20px;}
+.ps-key-icon-box{width:50px;height:50px;border-radius:12px;background:var(--yellow);color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ps-key-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}
+.ps-key-desc{font-size:13px;color:#bbb;line-height:1.5;}
+
+/* ══ 2026 PRIORITIES — RICH SPLIT CARD DESIGN ══ */
+.prio-section{background:#e8e8e8;}
+.prio-big-title{font-size:38px;font-weight:800;color:#111;letter-spacing:-.5px;margin-bottom:6px;}
+.prio-sub-bold{font-size:20px;font-weight:700;color:#333;margin-bottom:6px;}
+.prio-desc-text{font-size:14px;color:#666;margin-bottom:32px;}
+.prio-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+
+/* Card shell */
+.prio-card{
+  border-radius:16px;overflow:hidden;border:none;background:#fff;
+  box-shadow:0 2px 16px rgba(0,0,0,.1);
+  transition:box-shadow .25s,transform .25s;
+}
+.prio-card:hover{box-shadow:0 10px 32px rgba(0,0,0,.18);transform:translateY(-4px);}
+
+/* Card header — alternating dark / yellow */
+.prio-card-hd{padding:18px 18px 14px;}
+.prio-card-hd.is-dark{background:#1a1a1a;}
+.prio-card-hd.is-yellow{background:#FFD600;}
+
+.prio-hd-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+
+.prio-ico{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.is-dark .prio-ico{background:rgba(255,214,0,.15);color:#FFD600;}
+.is-yellow .prio-ico{background:rgba(0,0,0,.12);color:#111;}
+
+.prio-num{font-size:30px;font-weight:800;line-height:1;opacity:.3;letter-spacing:-1px;}
+.is-dark .prio-num{color:#fff;}
+.is-yellow .prio-num{color:#000;}
+
+.prio-cat{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
+.is-dark .prio-cat{color:#bbb;}
+.is-yellow .prio-cat{color:#444;}
+
+/* Card body */
+.prio-card-bd{padding:16px 18px 20px;background:#fff;}
+.prio-bd-title{font-size:14px;font-weight:700;color:#111;margin-bottom:10px;line-height:1.4;}
+.prio-bd-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.prio-bd-bullets li{font-size:12px;color:#555;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.prio-bd-bullets li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--yellow);flex-shrink:0;margin-top:5px;}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--black);padding:26px 40px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.footer-brand{font-size:14px;font-weight:700;color:#fff;}
+.footer-brand span{color:var(--yellow);}
+.footer-tag{font-size:11px;color:#444;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .flow-row{flex-direction:column;align-items:flex-start;}
+  .flow-arrow{transform:rotate(90deg);padding:4px 0;}
+  .prio-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:900px){
+  .hero-pillars,.value-grid,.dash-grid,.ai-cards,.ps-grid{grid-template-columns:1fr 1fr;}
+  .platform-grid,.ps-new-grid{grid-template-columns:1fr;}
+  .prio-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .hero-pillars,.value-grid,.dash-grid,.ai-cards,.ps-grid,.prio-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:34px;}
+  .prio-big-title,.ps-big-title{font-size:28px;}
+  .section{padding:36px 20px;}
+  .topbar,.hero,.footer{padding-left:20px;padding-right:20px;}
+  .ps-key-win{flex-direction:column;align-items:flex-start;}
+  .p-num{width:56px;font-size:26px;}
+  .p-right{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOPBAR ══════════ -->
+<nav class="topbar">
+  <div class="topbar-logo">
+    <span class="topbar-dot"></span>
+    <span>CS <span>Operations</span></span>
+  </div>
+  <div class="topbar-nav">
+    <a href="#overview">Overview</a>
+    <a href="#what-we-do">What We Do</a>
+    <a href="#platform">Platform &amp; Training</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#ai">AI Enablement</a>
+    <a href="#priorities">2026 Priorities</a>
+    <a href="#ps-ops">PS Ops</a>
+  </div>
+  <div class="topbar-date"><i class="fa fa-calendar" style="color:var(--yellow);margin-right:5px;"></i>May 2026</div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="overview">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i class="fa fa-bolt"></i> CS Operations</div>
+    <h1>How CS Ops Drives<br><em>Business Value</em></h1>
+    <p class="hero-sub">Enabling smarter decisions &nbsp;·&nbsp; Scaling AI &nbsp;·&nbsp; Accelerating customer outcomes</p>
+
+    <div class="hero-pillars">
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">01</div>
+        <i class="fa fa-layer-group hero-pillar-icon"></i>
+        <div class="hero-pillar-title">Platform Strategy, Adoption &amp; Governance</div>
+        <div class="hero-pillar-desc">CXT Workspace &amp; AppCentral</div>
+      </div>
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">02</div>
+        <i class="fa fa-chart-bar hero-pillar-icon"></i>
+        <div class="hero-pillar-title">Data Analytics &amp; Performance Intelligence</div>
+        <div class="hero-pillar-desc">From reporting to decision intelligence</div>
+      </div>
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">03</div>
+        <i class="fa fa-robot hero-pillar-icon"></i>
+        <div class="hero-pillar-title">AI Enablement &amp; Automation Transformation</div>
+        <div class="hero-pillar-desc">Scale · Standardize · Embed · Accelerate</div>
+      </div>
+      <div class="hero-pillar">
+        <div class="hero-pillar-num">04</div>
+        <i class="fa fa-briefcase hero-pillar-icon"></i>
+        <div class="hero-pillar-title">PS Ops Excellence</div>
+        <div class="hero-pillar-desc">Operational backbone of Professional Services</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT WE DO ══════════ -->
+<section class="section section-white" id="what-we-do">
+  <div class="section-inner">
+    <div class="sec-head">
+      <div class="sec-icon"><i class="fa fa-circle-info"></i></div>
+      <h2 class="sec-title">What We Do &amp; Why It Matters</h2>
+    </div>
+    <p class="sec-sub">Connecting Strategy to Execution</p>
+    <div class="sec-bar"></div>
+
+    <!-- LARGE People → Processes → Platforms → Intelligence flow -->
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-tag"><i class="fa fa-users"></i> People</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-tag"><i class="fa fa-sitemap"></i> Processes</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-tag"><i class="fa fa-layer-group"></i> Platforms</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-tag"><i class="fa fa-brain"></i> Intelligence</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-outcome"><i class="fa fa-bullseye"></i> OUTCOME: Predictable · Scalable · Effective</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;color:#999;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">How We Drive Value</div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="v-action">Standardize</span>
+        <i class="fa fa-check-circle" style="font-size:22px;color:var(--dark);margin-bottom:10px;display:block;"></i>
+        <div class="v-title">Governance &amp; Process</div>
+        <div class="v-desc">Playbooks, lifecycle standards, and frameworks that drive consistent execution across regions and teams.</div>
+      </div>
+      <div class="value-card">
+        <span class="v-action">Illuminate</span>
+        <i class="fa fa-lightbulb" style="font-size:22px;color:var(--dark);margin-bottom:10px;display:block;"></i>
+        <div class="v-title">Data &amp; Visibility</div>
+        <div class="v-desc">Centralized reporting, performance metrics, and executive dashboards that turn data into decisions.</div>
+      </div>
+      <div class="value-card">
+        <span class="v-action">Accelerate</span>
+        <i class="fa fa-rocket" style="font-size:22px;color:var(--dark);margin-bottom:10px;display:block;"></i>
+        <div class="v-title">AI &amp; Automation</div>
+        <div class="v-desc">AI Assist, workspace enablement, knowledge governance, and adoption tracking that scale CX impact.</div>
+      </div>
+      <div class="value-card">
+        <span class="v-action">Coordinate</span>
+        <i class="fa fa-handshake" style="font-size:22px;color:var(--dark);margin-bottom:10px;display:block;"></i>
+        <div class="v-title">Cross-Functional Alignment</div>
+        <div class="v-desc">Operational bridge between Support, Engineering, Product, CXM, Cloud, and Leadership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PLATFORM & TRAINING ══════════ -->
+<section class="section section-grey" id="platform">
+  <div class="section-inner">
+    <div class="sec-head">
+      <div class="sec-icon"><i class="fa fa-layer-group"></i></div>
+      <h2 class="sec-title">Platform Strategy, Adoption &amp; Governance</h2>
+    </div>
+    <p class="sec-sub">CXT Workspace &amp; AppCentral — Structured enablement, testing and adoption</p>
+    <div class="sec-bar"></div>
+
+    <div class="platform-grid">
+
+      <!-- LEFT: PPT-style rows — all badges same size -->
+      <div class="ppt-block">
+        <div class="ppt-block-header">
+          <div class="ppt-block-num">01</div>
+          <div class="ppt-block-title">
+            Platform Strategy, Adoption &amp; Governance
+            <small>(CXT Workspace &amp; AppCentral)</small>
+          </div>
+        </div>
+
+        <div class="ppt-row">
+          <div class="ppt-row-content">
+            <div class="ppt-row-main">Structured enablement: kickoff calls, demos, ApteanU courses, working sessions</div>
+            <div class="ppt-row-outcome">→ Consistent enablement baseline across teams</div>
+          </div>
+          <div class="ppt-row-badge">Enablement</div>
+        </div>
+
+        <div class="ppt-row">
+          <div class="ppt-row-content">
+            <div class="ppt-row-main">Cross-functional pilots, Change Champion testing, centralized issue tracking</div>
+            <div class="ppt-row-outcome">→ De-risked rollout; improved usability before full launch</div>
+          </div>
+          <div class="ppt-row-badge">Testing</div>
+        </div>
+
+        <div class="ppt-row">
+          <div class="ppt-row-content">
+            <div class="ppt-row-main">Gamified AppCentral Customer Outreach Program to drive adoption</div>
+            <div class="ppt-row-outcome">→ 17 users recognized for driving engagement &amp; case submissions</div>
+          </div>
+          <div class="ppt-row-badge">17 users</div>
+        </div>
+
+        <div class="ppt-row">
+          <div class="ppt-row-content">
+            <div class="ppt-row-main">Customer-Facing Agent Enablement — scaled Ask Aptean across product lines</div>
+            <div class="ppt-row-outcome">→ 5 pilots yet to go-live; 45+ products in enablement pipeline</div>
+          </div>
+          <div class="ppt-row-badge">45+ products</div>
+        </div>
+
+        <div class="ppt-row">
+          <div class="ppt-row-content">
+            <div class="ppt-row-main">Aptean Connect Sunset — Connect retired (May 1), 719 migrated across 3 products</div>
+            <div class="ppt-row-outcome">→ 100% support transition, zero legacy; SF team validating &amp; decommissioning accounts</div>
+          </div>
+          <div class="ppt-row-badge">719 cx migrated</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: ApteanU Training (no Platform column) -->
+      <div>
+        <div class="train-head">
+          <i class="fa fa-graduation-cap"></i>
+          <div>
+            <h3>ApteanU Training — Reach &amp; Completion</h3>
+            <p>Click <strong>Open Course</strong> to open in a new tab</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="ctable">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Enrolled</th>
+                <th>Completion</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:700;font-size:12px;margin-bottom:2px;">NPS Personal Touch – CXT Workspace</div>
+                  <div style="font-size:11px;color:#888;">Customer engagement &amp; AI-enabled case management</div>
+                </td>
+                <td><span class="enroll">105</span></td>
+                <td>
+                  <div class="pct">75%</div>
+                  <div class="prog-wrap"><div class="prog-fill green" style="width:75%"></div></div>
+                </td>
+                <td>
+                  <a href="https://apteanonline.sharepoint.com/sites/ApteanU/SitePages/PROD100101.aspx" class="btn-course">
+                    <i class="fa fa-external-link-alt"></i> Open Course
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:700;font-size:12px;margin-bottom:2px;">Overview of CXT Workspace</div>
+                  <div style="font-size:11px;color:#888;">Platform navigation, case handling &amp; key workflows</div>
+                </td>
+                <td><span class="enroll">395</span></td>
+                <td>
+                  <div class="pct">93%</div>
+                  <div class="prog-wrap"><div class="prog-fill green" style="width:93%"></div></div>
+                </td>
+                <td>
+                  <a href="https://apteanonline.sharepoint.com/sites/ApteanU/SitePages/PROD100093.aspx" class="btn-course">
+                    <i class="fa fa-external-link-alt"></i> Open Course
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:700;font-size:12px;margin-bottom:2px;">AppCentral 2.0 Overview</div>
+                  <div style="font-size:11px;color:#888;">Core functionality, key modules &amp; FAQs</div>
+                </td>
+                <td><span class="enroll">538</span></td>
+                <td>
+                  <div class="pct">20%</div>
+                  <div class="prog-wrap"><div class="prog-fill" style="width:20%"></div></div>
+                </td>
+                <td>
+                  <a href="https://apteanonline.sharepoint.com/sites/ApteanU/SitePages/PROD100108.aspx?web=1" class="btn-course">
+                    <i class="fa fa-external-link-alt"></i> Open Course
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight:700;font-size:12px;margin-bottom:2px;">AppCentral for Support</div>
+                  <div style="font-size:11px;color:#888;">Issue &amp; bug submission workflows for support teams</div>
+                </td>
+                <td><span class="enroll">407</span></td>
+                <td>
+                  <div class="pct">75%</div>
+                  <div class="prog-wrap"><div class="prog-fill green" style="width:75%"></div></div>
+                </td>
+                <td>
+                  <a href="https://apteanonline.sharepoint.com/sites/ApteanU/SitePages/AppCentralforSupport.aspx?web=1" class="btn-course">
+                    <i class="fa fa-external-link-alt"></i> Open Course
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ANALYTICS ══════════ -->
+<section class="section section-white" id="analytics">
+  <div class="section-inner">
+    <div class="sec-head">
+      <div class="sec-icon"><i class="fa fa-chart-bar"></i></div>
+      <h2 class="sec-title">Data Analytics &amp; Performance Intelligence</h2>
+    </div>
+    <p class="sec-sub">From Reporting to Decision Intelligence — click any card to open the live dashboard</p>
+    <div class="sec-bar"></div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-top">
+          <div class="dash-ico"><i class="fa fa-robot"></i></div>
+          <div>
+            <div class="dash-tag">Power BI</div>
+            <div class="dash-title">Agentic AI Dashboard</div>
+            <div class="dash-desc">Centralized visibility into AI cases, agent rollout, and analyst effort across all product lines.</div>
+          </div>
+        </div>
+        <div class="dash-outcome"><i class="fa fa-arrow-right"></i> Faster gap identification, improved effectiveness, scaled AI adoption</div>
+        <div class="dash-foot" style="justify-content:flex-end;">
+          <a href="https://app.powerbi.com/groups/me/apps/a544a83e-87b8-4127-9841-3e755d1236b3/reports/0f43aaf6-82e6-40cc-9087-c245f77a606b/ca37e1e4aae1ce2e3ee2?ctid=560ec2b0-df0c-4e8c-9848-a15718863bb6&experience=power-bi" class="btn-dash">
+            <i class="fa fa-external-link-alt"></i> Open Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-top">
+          <div class="dash-ico"><i class="fa fa-heartbeat"></i></div>
+          <div>
+            <div class="dash-tag">Power BI</div>
+            <div class="dash-title">Daily Business Pulse</div>
+            <div class="dash-desc">Tracks daily/weekly backlog trends &amp; prior day performance across all support queues.</div>
+          </div>
+        </div>
+        <div class="dash-outcome"><i class="fa fa-arrow-right"></i> Reinforces 24-hour resolution; enables faster data-driven decisions</div>
+        <div class="dash-foot">
+          <div class="dash-stat">Daily Refresh <small>Backlog &amp; Trends</small></div>
+          <a href="https://app.powerbi.com/groups/me/apps/34ef28ad-9bf7-4e06-82b1-c29180a86396/reports/eb5f1d16-4c5d-4716-8020-d286c65c8301/ce1a93e6791711401232?ctid=560ec2b0-df0c-4e8c-9848-a15718863bb6&experience=power-bi" class="btn-dash">
+            <i class="fa fa-external-link-alt"></i> Open Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-top">
+          <div class="dash-ico"><i class="fa fa-chart-pie"></i></div>
+          <div>
+            <div class="dash-tag">Power BI</div>
+            <div class="dash-title">QBR Dashboard</div>
+            <div class="dash-desc">Replaced manual QBR PPT (~10+ hrs/quarter). Fully automated, accurate, real-time quarterly review.</div>
+          </div>
+        </div>
+        <div class="dash-outcome"><i class="fa fa-arrow-right"></i> Effort cut to ~1 hr; visibility for 7 GMs + CXT &amp; CEP PODs</div>
+        <div class="dash-foot">
+          <div class="dash-stat">10× Faster <small>vs manual PPT build</small></div>
+          <a href="https://app.powerbi.com/groups/me/apps/9c4ddca7-2970-4cfa-80e2-46b76fb1e23e/reports/10d4a926-4f0d-49e7-914e-d0c3a87f6f13/55dca7aa5553cecbbe46?ctid=560ec2b0-df0c-4e8c-9848-a15718863bb6&experience=power-bi" class="btn-dash">
+            <i class="fa fa-external-link-alt"></i> Open Dashboard
+          </a>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-top">
+          <div class="dash-ico"><i class="fa fa-lightbulb"></i></div>
+          <div>
+            <div class="dash-tag">Power BI</div>
+            <div class="dash-title">Weekly CXT Insights to TVN</div>
+            <div class="dash-desc">FT Contribution, Picked%, DP by Speciality Type, AI usage tracking across 32 products.</div>
+          </div>
+        </div>
+        <div class="dash-outcome"><i class="fa fa-arrow-right"></i> FT Contribution +7% (69%→74%); DP Specialist cases −22% (27%→21%)</div>
+        <div class="dash-foot">
+          <div class="dash-stat">32 Products <small>AI Usage &amp; Helpfulness &gt;90%</small></div>
+          <a href="https://app.powerbi.com/groups/me/apps/d20b0921-bb9c-4663-9300-387fddb1d1e7/reports/eaaffca9-7686-49d8-9f6d-8caa6d9b9ec5/db4c19c695c9836ab540?ctid=560ec2b0-df0c-4e8c-9848-a15718863bb6&experience=power-bi" class="btn-dash">
+            <i class="fa fa-external-link-alt"></i> Open Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-diaries">
+      <div class="diaries-left">
+        <div class="diaries-ico"><i class="fa fa-newspaper"></i></div>
+        <div class="diaries-text">
+          <h4>Dashboard Diaries — Monthly Leadership Update</h4>
+          <p>Monthly digest for POD leaders — key enhancements across Support, CXT, NPS &amp; Agentic AI dashboards</p>
+        </div>
+      </div>
+      <a href="https://apteanonline.sharepoint.com/:u:/t/ApteanOperations-CXTOperations/IQBMEeV2rMtnQb-f4eTxsyT6Aa2laIVO0ch_eIfrKcGQvqY?e=cu0cTC" class="btn-outline">
+        <i class="fa fa-external-link-alt"></i> Open Latest Edition
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AI ENABLEMENT ══════════ -->
+<section class="section section-dark" id="ai">
+  <div class="section-inner">
+    <div class="sec-head">
+      <div class="sec-icon"><i class="fa fa-robot"></i></div>
+      <h2 class="sec-title sec-title-light">AI Enablement &amp; Automation</h2>
+    </div>
+    <p class="sec-sub sec-sub-light">Scale &nbsp;→&nbsp; Standardize &nbsp;→&nbsp; Embed &nbsp;→&nbsp; Accelerate</p>
+    <div class="sec-bar"></div>
+
+    <div class="ai-cards">
+      <div class="ai-card">
+        <span class="ai-phase">Enable</span>
+        <i class="fa fa-bolt" style="font-size:26px;color:var(--yellow);margin-bottom:10px;display:block;"></i>
+        <div class="ai-title">AI Foundation Sessions</div>
+        <div class="ai-desc">Working sessions to understand Aptean Intelligence Studio; identify high-impact product use cases and build AI agents.</div>
+        <div class="ai-outcome">→ Teams across product lines enabled to independently identify and build AI agents</div>
+      </div>
+
+      <div class="ai-card">
+        <span class="ai-phase">Scale</span>
+        <div class="ai-bignum">89</div>
+        <div class="ai-unit">Agents Live</div>
+        <div class="ai-title">Mission 100</div>
+        <div class="ai-desc">Launched mid-Q1 to eliminate repetitive issues and turnaround time. Biweekly build-test-deploy sessions.</div>
+        <div class="ai-outcome">→ 89 AI agents live in CXT Workspace; ongoing deployment</div>
+      </div>
+
+      <div class="ai-card">
+        <span class="ai-phase">Standardize</span>
+        <div class="ai-bignum">87</div>
+        <div class="ai-unit">Agent Docs</div>
+        <div class="ai-title">Centralized Agent Hub</div>
+        <div class="ai-desc">Built a centralized SharePoint hub — 2 generic + 85 product-specific agent documents. One source of truth.</div>
+        <div class="ai-outcome">→ Consistency and scalability; no duplication of effort</div>
+        <div style="margin-top:14px;">
+          <a href="https://apteanonline.sharepoint.com/teams/ApteanCXT/SitePages/Ai-Agents(1).aspx" class="btn-dash" style="font-size:12px;">
+            <i class="fa fa-folder-open"></i> Open SharePoint Hub
+          </a>
+        </div>
+      </div>
+
+      <div class="ai-card">
+        <span class="ai-phase">Quality</span>
+        <div class="ai-bignum">77</div>
+        <div class="ai-unit">Validation Agents</div>
+        <div class="ai-title">Output Quality Assurance</div>
+        <div class="ai-desc">Introduced 77 Validation agents to verify AI outputs against a ≥60% match threshold across all product lines.</div>
+        <div class="ai-outcome">→ Improved response accuracy and consistency</div>
+      </div>
+
+      <div class="ai-card highlight">
+        <span class="ai-phase">Capability</span>
+        <div class="ai-bignum">248</div>
+        <div class="ai-unit">Users Enrolled</div>
+        <div class="ai-title">Mastering AI Agents — ApteanU</div>
+        <div class="ai-desc">Prompting, agent architecture, flow patterns, workflows. 60 completed; 92 in progress.</div>
+        <div class="ai-outcome">→ Building internal AI capability at scale</div>
+        <div style="margin-top:14px;">
+          <a href="https://apteanonline.sharepoint.com/sites/ApteanU/SitePages/PROD100102.aspx" class="btn-dash" style="font-size:12px;">
+            <i class="fa fa-graduation-cap"></i> Open Course
+          </a>
+        </div>
+      </div>
+
+      <div class="ai-card soon">
+        <span class="ai-phase">Coming Soon</span>
+        <i class="fa fa-gauge-high" style="font-size:28px;color:var(--yellow);margin-bottom:10px;display:block;"></i>
+        <div class="ai-title">AI Adoption Analytics Dashboard</div>
+        <div class="ai-desc">Developing dashboards with AI team: active agent counts, outputs generated, failure reasons, cases handled per agent.</div>
+        <div class="ai-outcome">→ Full visibility into live agent performance — enabling faster course correction at scale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PS OPS ══════════ -->
+<!-- ══════════ 2026 PRIORITIES ══════════ -->
+<section class="section prio-section" id="priorities">
+  <div class="section-inner">
+    <h2 class="prio-big-title">2026 Priorities</h2>
+    <p class="prio-sub-bold">Where We're Headed</p>
+    <p class="prio-desc-text">Five strategic pillars enabling scale, intelligence, and measurable customer outcomes.</p>
+
+    <div class="prio-grid">
+
+      <!-- 01 — dark header -->
+      <div class="prio-card">
+        <div class="prio-card-hd is-dark">
+          <div class="prio-hd-top">
+            <div class="prio-ico"><i class="fa fa-users"></i></div>
+            <div class="prio-num">01</div>
+          </div>
+          <div class="prio-cat">Customer Value</div>
+        </div>
+        <div class="prio-card-bd">
+          <div class="prio-bd-title">Customer Education &amp; Adoption</div>
+          <ul class="prio-bd-bullets">
+            <li>Deliver AI-powered learning content</li>
+            <li>Enable customer self-service</li>
+            <li>Reduce support dependency</li>
+            <li>Improve product adoption &amp; satisfaction</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02 — yellow header -->
+      <div class="prio-card">
+        <div class="prio-card-hd is-yellow">
+          <div class="prio-hd-top">
+            <div class="prio-ico"><i class="fa fa-heart"></i></div>
+            <div class="prio-num">02</div>
+          </div>
+          <div class="prio-cat">Retention</div>
+        </div>
+        <div class="prio-card-bd">
+          <div class="prio-bd-title">Customer Health Scoring</div>
+          <ul class="prio-bd-bullets">
+            <li>Define health score model</li>
+            <li>Track case volume &amp; open cases</li>
+            <li>Monitor NPS &amp; renewal risk</li>
+            <li>Measure product adoption</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 03 — dark header -->
+      <div class="prio-card">
+        <div class="prio-card-hd is-dark">
+          <div class="prio-hd-top">
+            <div class="prio-ico"><i class="fa fa-desktop"></i></div>
+            <div class="prio-num">03</div>
+          </div>
+          <div class="prio-cat">Platform Enablement</div>
+        </div>
+        <div class="prio-card-bd">
+          <div class="prio-bd-title">PE Workbench Rollout</div>
+          <ul class="prio-bd-bullets">
+            <li>Phased rollout · 5 pilot products</li>
+            <li>Expansion to 80+ products</li>
+            <li>Targeted training &amp; enablement</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 04 — yellow header -->
+      <div class="prio-card">
+        <div class="prio-card-hd is-yellow">
+          <div class="prio-hd-top">
+            <div class="prio-ico"><i class="fa fa-building"></i></div>
+            <div class="prio-num">04</div>
+          </div>
+          <div class="prio-cat">CS Foundation</div>
+        </div>
+        <div class="prio-card-bd">
+          <div class="prio-bd-title">CXM Team &amp; Playbooks</div>
+          <ul class="prio-bd-bullets">
+            <li>Build and train the CXM team</li>
+            <li>Develop playbooks</li>
+            <li>Build the CXM workspace</li>
+            <li>Train CXMs &amp; Engineers</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 05 — dark header -->
+      <div class="prio-card">
+        <div class="prio-card-hd is-dark">
+          <div class="prio-hd-top">
+            <div class="prio-ico"><i class="fa fa-bullhorn"></i></div>
+            <div class="prio-num">05</div>
+          </div>
+          <div class="prio-cat">Programs</div>
+        </div>
+        <div class="prio-card-bd">
+          <div class="prio-bd-title">Customer Programs Admin</div>
+          <ul class="prio-bd-bullets">
+            <li>Stand up risk program</li>
+            <li>NPS workflows</li>
+            <li>CAB assistance</li>
+            <li>Reference program support</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PS OPS ══════════ -->
+<section class="section ps-new-section" id="ps-ops">
+  <div class="section-inner">
+    <h2 class="ps-big-title">PS Ops Excellence</h2>
+    <p class="ps-small-sub">Operational Backbone of Professional Services</p>
+
+    <div class="ps-new-grid">
+      <div class="ps-new-card">
+        <div class="ps-new-hdr">
+          <span class="ps-new-ico"><i class="fa fa-handshake"></i></span>
+          <span class="ps-new-lbl">Collabs</span>
+        </div>
+        <div class="ps-new-stats">
+          <div><div class="ps-new-bignum">513</div><div class="ps-new-stat-lbl">Closed YTD</div></div>
+          <div><div class="ps-new-bignum">2.4d</div><div class="ps-new-stat-lbl">Avg Res.</div></div>
+          <div class="ps-coe-pill"><i class="fa fa-star"></i> 62.8% CoE</div>
+        </div>
+        <div class="ps-new-desc">Timesheet adjustments, billing portal, permissions, and stage updates managed end-to-end.</div>
+      </div>
+
+      <div class="ps-new-card">
+        <div class="ps-new-hdr">
+          <span class="ps-new-ico"><i class="fa fa-file-invoice-dollar"></i></span>
+          <span class="ps-new-lbl">Credit / Rebills</span>
+        </div>
+        <div class="ps-new-stats">
+          <div><div class="ps-new-bignum">155</div><div class="ps-new-stat-lbl">Closed YTD</div></div>
+          <div><div class="ps-new-bignum">1.6d</div><div class="ps-new-stat-lbl">Avg Res.</div></div>
+          <div class="ps-coe-pill"><i class="fa fa-star"></i> 49% CoE</div>
+        </div>
+        <div class="ps-new-desc">Invoice corrections and billing discrepancies resolved with minimal revenue delay.</div>
+      </div>
+
+      <div class="ps-new-card">
+        <div class="ps-new-hdr">
+          <span class="ps-new-ico"><i class="fa fa-ticket-alt"></i></span>
+          <span class="ps-new-lbl">SD Tickets</span>
+        </div>
+        <div class="ps-new-stats">
+          <div><div class="ps-new-bignum">103</div><div class="ps-new-stat-lbl">Closed YTD</div></div>
+          <div><div class="ps-new-bignum">4.0d</div><div class="ps-new-stat-lbl">Avg Res.</div></div>
+          <div class="ps-coe-pill"><i class="fa fa-star"></i> 99% CoE</div>
+        </div>
+        <div class="ps-new-desc">Certinia issues resolved internally — 99% CoE ownership, minimal escalation.</div>
+      </div>
+    </div>
+
+    <div class="ps-key-win">
+      <div class="ps-key-icon-box"><i class="fa fa-bolt"></i></div>
+      <div>
+        <div class="ps-key-title">Key Win: Billing Automation</div>
+        <div class="ps-key-desc">Sync failures reduced ~85% &nbsp;·&nbsp; Timecard readiness validated proactively &nbsp;·&nbsp; 4–6 hours freed weekly for higher-value work across the PS Ops team.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Capture phase = fires BEFORE SharePoint's click interceptor */
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+
+  /* ── Internal anchor nav (e.g. #what-we-do) ── */
+  if (href.charAt(0) === '#') {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    var el = document.getElementById(href.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  /* ── External link ── */
+  if (href.indexOf('http') === 0) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    /* Try new tab first */
+    var w = null;
+    try { w = window.open(href, '_blank'); } catch(x) {}
+    /* If new tab was blocked → navigate current window */
+    if (!w || w.closed || typeof w.closed === 'undefined') {
+      window.location.href = href;
+    }
+    return;
+  }
+}, true); /* true = CAPTURE phase */
+</script>
+
+</body>
+</html>
